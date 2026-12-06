@@ -1,0 +1,469 @@
+/* =========================================================
+   style.css  -  shared stylesheet for ALL pages
+   Project: Identifying Fake News and Online Misinformation
+   Linked in every HTML page with:
+   <link rel="stylesheet" href="style.css">
+   ========================================================= */
+
+/* ---------- 1. Design tokens (colors, sizes) ----------
+   Changing a value here changes it on every page. */
+:root {
+  --ink: #1b2333;          /* main text */
+  --muted: #4b5563;        /* secondary text */
+  --bg: #f6f7fb;           /* page background */
+  --card: #ffffff;         /* cards and tables */
+  --primary: #1f3a8a;      /* header, links, buttons */
+  --primary-dark: #172b66; /* hover color */
+  --accent: #f59e0b;       /* highlights */
+  --accent-soft: #fff4dc;  /* soft highlight background */
+  --border: #d9dde8;
+  --radius: 12px;
+  --max-width: 1000px;
+}
+
+/* ---------- 2. Base / reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+h2 {
+  margin-top: 2.5rem;
+  font-size: 1.6rem;
+}
+
+h3 {
+  margin-top: 1.75rem;
+  font-size: 1.2rem;
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* Visible keyboard focus (accessibility) */
+a:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. Layout helper ---------- */
+.container {
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: 0 0 8px 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ---------- 4. Header and navigation ---------- */
+.site-header {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.nav-list a:hover {
+  background: var(--primary-dark);
+  color: #ffffff;
+}
+
+/* The page you are on */
+.nav-list a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.site-header a:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---------- 5. Hero (top banner on Home) ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, #2f56c9 100%);
+  color: #ffffff;
+  padding-block: 3.5rem;
+}
+
+.hero h1 {
+  margin: 0.25rem 0 1rem;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 5vw, 3rem);
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #ffd98a;
+}
+
+.lead {
+  max-width: 46rem;
+  font-size: 1.2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+}
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.btn:hover {
+  background: #fbbf24;
+  color: var(--ink);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.btn-outline:hover {
+  background: #ffffff;
+  color: var(--primary);
+}
+
+/* ---------- 7. Page intro (Pages 2 and 3) ---------- */
+.page-intro {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding-block: 2.25rem;
+}
+
+.page-intro h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+}
+
+.page-intro p {
+  margin: 0;
+  max-width: 46rem;
+  color: var(--muted);
+}
+
+/* "On this page" mini menu */
+.toc {
+  margin-top: 1.25rem;
+}
+
+.toc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc a {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.toc a:hover {
+  background: var(--accent);
+}
+
+/* ---------- 8. Main content blocks ---------- */
+main {
+  padding-bottom: 3rem;
+}
+
+.content-section {
+  scroll-margin-top: 1rem;
+}
+
+/* Grid of cards (auto-fits to the screen width) */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 1px 3px rgba(27, 35, 51, 0.08);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Highlighted note */
+.callout {
+  background: var(--accent-soft);
+  border-left: 6px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1rem 1.25rem;
+  margin-block: 1.5rem;
+}
+
+.callout p {
+  margin: 0;
+}
+
+/* Lists */
+ul,
+ol {
+  padding-left: 1.4rem;
+}
+
+li + li {
+  margin-top: 0.4rem;
+}
+
+/* Numbered step cards (ordered lists with class="steps") */
+.steps {
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  counter-increment: step;
+  margin-top: 0.9rem;
+  padding: 0.9rem 1rem 0.9rem 4rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1rem;
+  top: 0.8rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+/* Definition list used for "forms of misinformation" */
+.term-list dt {
+  margin-top: 1rem;
+  font-weight: 800;
+}
+
+.term-list dd {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+/* ---------- 9. Figures and tables ---------- */
+figure {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-block: 1.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+caption {
+  padding: 0.6rem 0;
+  text-align: left;
+  font-weight: 700;
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background: #f1f4fb;
+}
+
+/* ---------- 10. References ---------- */
+.references li {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 11. Footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: #e5e7eb;
+  padding-block: 1.75rem;
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0.3rem 0;
+}
+
+.site-footer a {
+  color: #ffd98a;
+}
+
+.site-footer .small {
+  color: #cbd5e1;
+  font-size: 0.88rem;
+}
+
+/* ---------- 12. Responsive rules ---------- */
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding-block: 2.5rem;
+  }
+
+  .steps > li {
+    padding-left: 3.5rem;
+  }
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
